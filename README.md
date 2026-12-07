@@ -14,6 +14,10 @@ SELECT name, state_desc, HAS_DBACCESS(name) AS tiene_acceso
 FROM sys.databases
 ORDER BY name;"
 
+# interactive
+sqlcmd -C -S localhost,1433 -U sa -C -d ZofraHub
+sqlcmd -C --ascii -d ZofraHub
+
 
 # permisos
 # ejecutar script
@@ -66,3 +70,8 @@ for f in 01-esquema.sql 02-datos.sql 03-procedimientos.sql 04-emitir.sql; do
   echo "== $f"
   sqlcmd -S localhost,1433 -U sa -C -b --ascii -i "$f" || break
 done
+
+
+# workflow de soporte
+sqlcmd -C --ascii -Q "SELECT * FROM ZFPGP.dbo.SOP10100 WHERE SOPNUMBE = '001-001-000000125';"
+sqlcmd -C --ascii -Q "SELECT * FROM ZFPGP.dbo.SOP10100 WHERE SOPNUMBE = '001-001-000000124';"
